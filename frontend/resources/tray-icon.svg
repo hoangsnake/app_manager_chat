@@ -1,0 +1,16 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b21b6"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="rgba(0,0,0,0.28)"/>
+    </filter>
+  </defs>
+  <rect x="28" y="28" width="200" height="200" rx="48" fill="url(#grad)" filter="url(#shadow)"/>
+  <path d="M82 132 L112 162 L174 98" stroke="#f8fafc" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="88" r="10" fill="#c084fc" opacity="0.9"/>
+  <circle cx="168" cy="168" r="9" fill="#c084fc" opacity="0.85"/>
+</svg>
+

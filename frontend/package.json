@@ -1,0 +1,48 @@
+{
+  "name": "electron-auto-update-app",
+  "version": "1.2.5",
+  "description": "Electron Desktop App with Auto Update",
+  "main": "./out/main/index.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "electron-vite preview",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "postinstall": "electron-builder install-app-deps",
+    "rebuild-native": "cd native/bindings && node-gyp rebuild",
+    "build-native": "cd native/bindings && node-gyp configure && node-gyp build",
+    "version:sync": "node scripts/sync-version.js",
+    "icon:sync": "node scripts/convert-icon.js",
+    "icon:convert": "node scripts/convert-png-to-ico.js"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "axios": "^1.6.5",
+    "electron-updater": "^6.1.7",
+    "semver": "^7.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@types/semver": "^7.5.6",
+    "@vitejs/plugin-react": "^4.2.1",
+    "electron": "35.7.5",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^5.0.0",
+    "png2icons": "^2.0.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.3.3",
+    "vite": "^6.1.6"
+  }
+}

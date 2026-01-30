@@ -1,0 +1,94 @@
+appId: com.electron.autoupdate
+productName: ElectronAutoUpdateApp
+copyright: Copyright © 2024
+
+# Application metadata
+directories:
+  output: dist
+  buildResources: build
+
+# Files to include
+files:
+  - out/**/*
+  - resources/**/*
+  - package.json
+  - native/bindings/build/Release/*.node
+
+# Auto updater configuration
+publish:
+  provider: generic
+  url: http://localhost:3000/api/update/download
+
+# Windows configuration
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico  # ICO file required for Windows executable
+  artifactName: ${productName}-Setup-${version}.${ext}
+  publisherName: Your Company Name
+  verifyUpdateCodeSignature: false
+
+# NSIS installer configuration
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ${productName}
+  installerIcon: build/icon.ico  # NSIS requires ICO file
+  uninstallerIcon: build/icon.ico
+  installerHeader: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  license: null
+
+# macOS configuration
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.icns  # ICNS file for macOS (electron-builder will convert PNG if needed)
+  category: public.app-category.utilities
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+
+# DMG configuration
+dmg:
+  contents:
+    - x: 410
+      y: 150
+      type: link
+      path: /Applications
+    - x: 130
+      y: 150
+      type: file
+
+# Linux configuration
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: build/icon.png
+  category: Utility
+  maintainer: your-email@example.com
+  synopsis: Electron Auto Update Application
+  description: Desktop application with auto update feature
+
+# Compression
+compression: normal
+
+# Asar archive
+asar: true
+
+# Extra resources
+extraResources:
+  - from: resources
+    to: resources
